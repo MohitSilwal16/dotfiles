@@ -1,0 +1,148 @@
+/**
+ * Clipboard — Tokyo Night
+ *
+ * Design notes
+ *   p10k        restraint: one dim tone, no decorative glyphs, no separators
+ *   waybar      selection is a filled chip (accent bg, crust text), 200ms feel
+ *   hyprlock    one quiet card, single 1px hairline border
+ *
+ * Rules of this theme: no per-row borders, no zebra striping, no badges,
+ * no meta text. Hierarchy comes from colour and spacing only.
+ *
+ * Keys: ⏎ copy · alt+d delete · "Clear history" row wipes · SUPER+V toggles
+ **/
+
+* {
+    surface:      #24283B;     /* search field             */
+    foreground:   #C0CAF5FF;   /* text                     */
+    dim:          #565F89FF;   /* prompt / secondary       */
+    accent:       #7AA2F7FF;   /* selection                */
+    crust:        #16161EFF;   /* text on selection        */
+}
+
+window {
+    width:                        560px;
+    border-radius:                20px;
+    background-color:             #1A1B26;
+    border:                       1px;
+    border-color:                 rgba ( 122, 162, 247, 0.16 );
+    padding:                      0px;
+    location:                     center;
+    anchor:                       center;
+}
+
+mainbox {
+    spacing:                      0px;
+    background-color:             transparent;
+    orientation:                  vertical;
+    children:                     [ "inputbar", "listbox", "message" ];
+}
+
+/* ---- Header ----------------------------------------------------------- */
+inputbar {
+    padding:                      16px 16px 8px 16px;
+    spacing:                      10px;
+    background-color:             transparent;
+    orientation:                  horizontal;
+    children:                     [ "entry" ];
+}
+
+prompt {
+    padding:                      0px 2px;
+    background-color:             transparent;
+    text-color:                   @dim;
+    font:                         "JetBrainsMono Nerd Font Propo 12";
+}
+
+entry {
+    expand:                       true;
+    width:                        100%;
+    padding:                      9px 12px;
+    background-color:             @surface;
+    text-color:                   @foreground;
+    placeholder:                  "Search";
+    placeholder-color:            @dim;
+    font:                         "JetBrainsMono Nerd Font Propo 13";
+    border-radius:                10px;
+    cursor:                       text;
+}
+
+/* ---- List ------------------------------------------------------------- */
+listbox {
+    padding:                      8px 10px 12px 10px;
+    spacing:                      0px;
+    background-color:             transparent;
+    orientation:                  vertical;
+    children:                     [ "listview" ];
+}
+
+listview {
+    enabled:                      true;
+    columns:                      1;
+    lines:                        8;
+    cycle:                        true;
+    dynamic:                      true;
+    scrollbar:                    false;
+    layout:                       vertical;
+    spacing:                      2px;
+    background-color:             transparent;
+    text-color:                   @foreground;
+    cursor:                       "default";
+}
+
+/* ---- Rows ------------------------------------------------------------- */
+element {
+    spacing:                      10px;
+    padding:                      6px 10px;
+    border-radius:                10px;
+    background-color:             transparent;
+    text-color:                   @foreground;
+    cursor:                       pointer;
+}
+
+element normal.normal {
+    background-color:             transparent;
+    text-color:                   @foreground;
+}
+
+element alternate.normal {
+    background-color:             transparent;
+    text-color:                   @foreground;
+}
+
+element selected.normal {
+    background-color:             @accent;
+    text-color:                   @crust;
+}
+
+element-icon {
+    background-color:             transparent;
+    text-color:                   inherit;
+    size:                         30px;
+    cursor:                       inherit;
+}
+
+element-text {
+    background-color:             transparent;
+    text-color:                   inherit;
+    cursor:                       inherit;
+    vertical-align:               0.5;
+    horizontal-align:             0.0;
+    font:                         "JetBrainsMono Nerd Font Propo 13";
+}
+
+/* One dim line of keys, under the list. Empty during the confirm dialog. */
+message {
+    enabled:                      true;
+    padding:                      0px 16px 12px 16px;
+    background-color:             transparent;
+    text-color:                   #7A85ADFF;
+    font:                         "JetBrainsMono Nerd Font Propo 12";
+}
+
+/* The message renders its text through a bare textbox child; without this
+ * it paints with the toolkit's default white background and black text. */
+textbox {
+    background-color:             transparent;
+    text-color:                   @foreground;
+}

@@ -1,0 +1,170 @@
+@define-color base   #1a1b26;
+@define-color crust  #16161e;
+
+@define-color text     #c0caf5;
+
+@define-color surface0 #292e42;
+@define-color surface1 #414868;
+
+@define-color overlay1 #737aa2;
+
+@define-color tn_blue    #7aa2f7;
+@define-color tn_cyan    #56b6c2;
+@define-color tn_purple  #9d7cd8;
+@define-color tn_green   #9ece6a;
+@define-color tn_orange  #e0af68;
+@define-color tn_red     #f7768e;
+
+* {
+  border: none;
+  font-family: "JetBrainsMono Nerd Font Propo";
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+window#waybar {
+  background: transparent;
+  color: @text;
+}
+
+tooltip {
+  background: @base;
+  border: 1px solid @surface1;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+tooltip label {
+  color: @text;
+}
+
+#workspaces {
+  background: alpha(@base, 0.8);
+  border-radius: 12px;
+  padding: 3px 9px;
+  margin: 4px 4px;
+}
+
+#workspaces button {
+  padding: 3px 11px;
+  margin: 0 2px;
+  border: 1px solid @surface1;
+  background: alpha(@surface0, 0.8);
+  color: @text;
+  border-radius: 8px;
+  min-height: 20px;
+  transition: all 200ms ease;
+}
+
+#workspaces button.active {
+  border-radius: 8px;
+  border: 1px solid @tn_purple;
+  color: @crust;
+  background: @tn_purple;
+  font-size: 15px;
+}
+
+#clock {
+  background: @tn_blue;
+  color: @crust;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 6px 18px;
+  margin: 4px 8px;
+  border-radius: 14px;
+}
+
+#custom-arch {
+  font-size: 15px;
+  padding: 6px 11px;
+  margin-left: 0;
+  margin-right: 2px;
+  color: @tn_purple;
+  border-radius: 12px;
+  transition: all 200ms ease;
+}
+
+#cpu {
+  background: @tn_blue;
+  color: @crust;
+  padding: 3px 7px;
+  margin: 4px 4px;
+  border-radius: 8px;
+}
+
+#memory {
+  background: @tn_cyan;
+  color: @crust;
+  padding: 3px 7px;
+  margin: 4px 4px;
+  border-radius: 8px;
+}
+
+#pulseaudio {
+  background: @tn_blue;
+  color: @crust;
+  padding: 3px 7px;
+  margin: 4px 4px;
+  border-radius: 8px;
+}
+
+#pulseaudio.muted {
+  background: @surface1;
+  color: @overlay1;
+}
+
+#custom-notification {
+  background: @tn_blue;
+  color: #000000;
+  padding: 6px 11px;
+  margin: 4px 4px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#custom-notification.notification,
+#custom-notification.dnd-notification,
+#custom-notification.inhibited-notification,
+#custom-notification.dnd-inhibited-notification {
+  box-shadow: 8px -8px 0 -5px @tn_red;
+}
+
+#custom-notification.dnd-notification,
+#custom-notification.dnd-inhibited-notification {
+  background: @tn_purple;
+  color: #000000;
+}
+
+#custom-gpu {
+  background: @tn_purple;
+  color: @crust;
+  padding: 3px 7px;
+  margin: 4px 4px;
+  border-radius: 8px;
+}
+
+#battery {
+  background: @tn_orange;
+  color: @crust;
+  padding: 3px 7px;
+  margin: 4px 4px;
+  border-radius: 8px;
+}
+
+#battery.warning {
+  background: @tn_orange;
+  color: @crust;
+}
+
+#battery.critical {
+  background: @tn_red;
+  color: @crust;
+}
+
+#battery.charging {
+  background: @tn_green;
+  color: @crust;
+}

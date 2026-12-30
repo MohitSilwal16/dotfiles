@@ -1,0 +1,133 @@
+/**
+ * Tokyo Night rofi theme — modern, clean, self-contained.
+ * Matches the hyprlock lock screen palette.
+ **/
+
+* {
+    background:     #1A1B26FF;   /* #1a1b26 surface   */
+    background-alt: #24283BFF;   /* #24283b muted     */
+    foreground:     #C0CAF5FF;   /* #c0caf5 fg        */
+    selected:       #7AA2F7FF;   /* #7aa2f7 blue      */
+    active:         #9D7CD8FF;   /* #9d7cd8 purple    */
+    urgent:         #F7768EFF;   /* #f7768e red       */
+}
+
+window {
+    width:                       720px;
+    border-radius:               18px;
+    background-color:            @background;
+    border:                      2px;
+    border-color:                rgba ( 122, 162, 247, 0.30 );
+    padding:                     16px;
+    location:                    center;
+    anchor:                      center;
+    transparency:                "real";
+}
+
+mainbox {
+    spacing:                     0px;
+    background-color:            transparent;
+    orientation:                 vertical;
+    children:                    [ "inputbar", "listbox" ];
+}
+
+listbox {
+    spacing:                     10px;
+    padding:                     10px 4px 4px 4px;
+    background-color:            transparent;
+    orientation:                 vertical;
+    children:                    [ "listview" ];
+}
+
+/* ---- Search pill ------------------------------------------------------- */
+inputbar {
+    enabled:                     true;
+    children:                    [ "entry" ];
+    padding:                     14px 18px;
+    background-color:            @background-alt;
+    border-radius:               12px;
+}
+
+entry {
+    expand:                      true;
+    width:                       100%;
+    padding:                     10px 14px;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    cursor:                      text;
+    placeholder:                 "Search applications…";
+    placeholder-color:           rgba ( 192, 202, 245, 0.45 );
+    font:                        "JetBrains Mono Nerd Font 15";
+    border-radius:               12px;
+}
+
+/* ---- Results ----------------------------------------------------------- */
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       8;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    fixed-height:                true;
+    fixed-columns:               true;
+    spacing:                     6px;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    cursor:                      "default";
+}
+
+element {
+    spacing:                     12px;
+    padding:                     10px 16px;
+    border-radius:               10px;
+    background-color:            transparent;
+    text-color:                  @foreground;
+    cursor:                      pointer;
+}
+
+element normal.normal {
+    background-color:            transparent;
+    text-color:                  @foreground;
+}
+
+element normal.urgent {
+    background-color:            @urgent;
+    text-color:                  @background;
+}
+
+element normal.active {
+    background-color:            @active;
+    text-color:                  @background;
+}
+
+element selected.normal {
+    background-color:            @selected;
+    text-color:                  @background;
+}
+
+element selected.urgent {
+    background-color:            @urgent;
+    text-color:                  @background;
+}
+
+element selected.active {
+    background-color:            @selected;
+    text-color:                  @background;
+}
+
+element-icon {
+    background-color:            transparent;
+    text-color:                  inherit;
+    size:                        30px;
+    cursor:                      inherit;
+}
+
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}

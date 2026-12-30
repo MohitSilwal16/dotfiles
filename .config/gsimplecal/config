@@ -1,0 +1,7 @@
+# gsimplecal options: 1 = enabled, 0 = disabled
+# close_on_unfocus is OFF on purpose: Hyprland focuses windows on hover,
+# so it would close the popup as soon as the mouse leaves it.
+close_on_unfocus = 0
+close_on_mouseleave = 0
+mark_today = 1
+show_week_numbers = 1

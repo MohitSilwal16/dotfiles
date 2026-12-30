@@ -1,0 +1,5 @@
+# Ctrl+N / Ctrl+P move down and up in every list, next to the arrows.
+keybinding:
+  universal:
+    prevItem: [<up>, <c-p>]
+    nextItem: [<down>, <c-n>]

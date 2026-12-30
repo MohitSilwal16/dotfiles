@@ -1,0 +1,311 @@
+@define-color base   #1a1b26;
+@define-color mantle #16161e;
+@define-color crust  #16161e;
+
+@define-color text     #c0caf5;
+@define-color subtext0 #a9b1d6;
+
+@define-color surface0 #292e42;
+@define-color surface1 #414868;
+@define-color surface2 #545c7e;
+
+@define-color overlay0 #565f89;
+@define-color overlay1 #737aa2;
+
+@define-color blue     #7aa2f7;
+@define-color lavender #9d7cd8;
+@define-color green    #9ece6a;
+@define-color yellow   #e0af68;
+@define-color red      #f7768e;
+@define-color mauve    #9d7cd8;
+@define-color pink     #bb9af7;
+
+* {
+  font-family: "Ubuntu Nerd Font Propo";
+  font-size: 14px;
+}
+
+.control-center {
+  background: alpha(@base, 0.85);
+  border: 1px solid alpha(@surface1, 0.6);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.blank-window {
+  background: transparent;
+}
+
+.notification-row {
+  outline: none;
+  margin: 2px 0;
+}
+
+.notification {
+  background: alpha(@mantle, 0.95);
+  border: 1px solid @surface1;
+  border-radius: 14px;
+  margin: 6px 8px;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.notification:hover {
+  border: 1px solid @blue;
+  box-shadow: 0 4px 16px rgba(122, 162, 247, 0.15);
+}
+
+.notification-content {
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.close-button {
+  background: alpha(@red, 0.85);
+  color: @crust;
+  border-radius: 100%;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 4px;
+  padding: 4px;
+  min-width: 20px;
+  min-height: 20px;
+  border: none;
+}
+
+.close-button:hover {
+  background: @red;
+}
+
+.notification-default-action {
+  padding: 0;
+  margin: 0;
+  border-radius: 8px;
+}
+
+.notification-default-action:hover {
+  background: @surface0;
+}
+
+.image {
+  border-radius: 8px;
+}
+
+.summary {
+  font-size: 15px;
+  font-weight: 600;
+  color: @text;
+}
+
+.body {
+  font-size: 13px;
+  font-weight: 400;
+  color: @subtext0;
+}
+
+.time {
+  font-size: 11px;
+  font-weight: 500;
+  color: @overlay1;
+  margin-top: 2px;
+}
+
+.notification-action {
+  background: @surface0;
+  color: @text;
+  border: 1px solid @surface1;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin: 2px;
+}
+
+.notification-action:hover {
+  background: @surface1;
+  border: 1px solid @blue;
+}
+
+.control-center-list {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.control-center-list-placeholder {
+  color: @overlay0;
+  font-size: 13px;
+  padding: 16px;
+}
+
+.widget-title {
+  margin: 4px 8px 2px;
+  padding: 8px 4px 4px;
+  border-bottom: 1px solid alpha(@surface1, 0.4);
+}
+
+.widget-title label {
+  font-size: 18px;
+  font-weight: 700;
+  color: @text;
+}
+
+.widget-title button {
+  background-color: rgba(122, 162, 247, 0.15) !important;
+  border: none !important;
+  border-radius: 8px;
+  padding: 4px 10px;
+  color: #7aa2f7 !important;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.control-center .widget-title button,
+.control-center button.widget-title,
+window.control-center .widget-title button,
+.control-center-list .widget-title button {
+  background: #7aa2f7;
+  background-color: #7aa2f7;
+  background-image: none;
+  color: #16161e;
+  border: none;
+}
+
+.widget-dnd {
+  margin: 4px 8px;
+  padding: 8px 4px;
+}
+
+.widget-dnd label {
+  font-size: 14px;
+  font-weight: 500;
+  color: @text;
+}
+
+.widget-dnd switch {
+  background: @surface0;
+  border: 1px solid @surface1;
+  border-radius: 14px;
+  min-width: 48px;
+  min-height: 24px;
+}
+
+.widget-dnd switch:checked {
+  background: @blue;
+  border: 1px solid @blue;
+}
+
+.widget-dnd switch slider {
+  background: @text;
+  border-radius: 100%;
+  min-width: 20px;
+  min-height: 20px;
+  margin: 2px;
+}
+
+.widget-mpris {
+  background: @surface0;
+  border: 1px solid @surface1;
+  border-radius: 12px;
+  padding: 8px;
+  margin: 4px 8px;
+}
+
+.widget-mpris > box > button {
+  border-radius: 100%;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px;
+  border: none;
+}
+
+.widget-mpris > box > button:hover {
+  background: @surface1;
+}
+
+.widget-mpris-player {
+  padding: 4px 8px;
+}
+
+.widget-mpris-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: @text;
+}
+
+.widget-mpris-subtitle {
+  font-size: 12px;
+  font-weight: 400;
+  color: @overlay0;
+}
+
+.widget-label {
+  margin: 4px 8px;
+}
+
+.widget-label label {
+  font-size: 14px;
+  color: @overlay0;
+}
+
+/* Backlight widget */
+.widget-backlight {
+  background: alpha(@surface0, 0.8);
+  border: 1px solid alpha(@surface1, 0.5);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 6px 8px;
+}
+
+.widget-backlight label {
+  font-size: 14px;
+  font-weight: 500;
+  color: @text;
+}
+
+.widget-backlight scale trough {
+  min-height: 8px;
+  min-width: 200px;
+  background: @surface1;
+  border-radius: 8px;
+  border: none;
+}
+
+.widget-backlight scale trough highlight {
+  background: @yellow;
+  border-radius: 8px;
+  border: none;
+}
+
+.widget-backlight scale trough slider {
+  background: @text;
+  border-radius: 100%;
+  min-width: 14px;
+  min-height: 14px;
+  border: 2px solid @yellow;
+  margin: -5px;
+}
+
+.widget-backlight scale trough slider:hover {
+  background: @yellow;
+}
+
+scrollbar {
+  background: transparent;
+  border: none;
+}
+
+scrollbar slider {
+  background: @surface1;
+  border-radius: 8px;
+  min-width: 6px;
+}
+
+scrollbar slider:hover {
+  background: @surface2;
+}
+
+notification {
+  border-radius: 12px;
+}
