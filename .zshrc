@@ -127,5 +127,9 @@ export PATH="$PATH:$(go env GOPATH 2>/dev/null)/bin"
 # ngrok on PATH
 export PATH="$HOME:$PATH"
 
+# Init zoxide
 eval "$(zoxide init zsh)"
+
+# Env var for aws cli to connect with aws-emulator's profile
 export AWS_PROFILE=emu
+
