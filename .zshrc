@@ -128,3 +128,4 @@ export PATH="$PATH:$(go env GOPATH 2>/dev/null)/bin"
 export PATH="$HOME:$PATH"
 
 eval "$(zoxide init zsh)"
+export AWS_PROFILE=emu
